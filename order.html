@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>K2 Sizzlers</title>
+        <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js"></script>       
+        
+
+
+
+ <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background-color: #fa0404; color: white; }
+    form { background: white; color: black; padding: 20px; border-radius: 10px; width: 400px; margin: auto; }
+    h1 { text-align: center; color: yellow; }
+    label { font-weight: bold; }
+    input[type="text"] { width: 100%; padding: 5px; margin-bottom: 10px; }
+    button { background: #ff0000; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; margin-top: 10px; }
+    button:hover { background: #b0b300; }
+    #result { margin-top: 20px; font-weight: bold; }
+
+    .navbar {
+      background: #b0b300;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      
+    }
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      margin: 0;
+    }
+    .navbar ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+    }
+    .navbar ul li a:hover {
+      background: white;
+      color: #fa0404;
+    }
+
+    
+  </style>
+
+        
+<body>
+  <html>
+    
+     <div class="navbar">
+    <div class="logo">🍴 K2 Sizzler</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="order.html">Order Now</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <h1>Food Order Form</h1>
+
+  <form>
+    <label>Name:</label><br>
+    <input type="text" id="name"><br><br>
+
+    <label>Phone:</label><br>
+    <input type="text" id="phone"><br><br>
+
+    <label>Address:</label><br>
+    <input type="text" id="address"><br><br>
+
+    <h3>Menu</h3>
+    <input type="checkbox" value="150"> Dinuguan (₱150)<br>
+    <input type="checkbox" value="135"> Pork Sisig (₱135)<br>
+    <input type="checkbox" value="110"> Beef Pares (₱110)<br>
+    <input type="checkbox" value="135"> Pancit Canton (₱135)<br>
+    <input type="checkbox" value="110"> Pork Silog (₱110)<br>
+    <input type="checkbox" value="130"> Garlic Chicken (₱130)<br>
+
+
+    <button type="button" onclick="calculateTotal()">Calculate</button>
+  </form>
+
+  <p id="result"></p>
+
+  <script>
+    function calculateTotal() {
+      let total = 0;
+      let checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+      checkboxes.forEach(cb => total += parseInt(cb.value));
+      document.getElementById("result").innerText = "Total: ₱" + total;
+    }
+  </script>
+
+</body>
+</html>
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
